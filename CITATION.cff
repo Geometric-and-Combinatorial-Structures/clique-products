@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying article."
+title: "Clique polynomials of the 256 graph products: verification code"
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Campanelli
+    given-names: Nicolás
+    affiliation: "Éducation nationale française, Collège Jean Franco"
+  - family-names: Frías-Armenta
+    given-names: Martín Eduardo
+    affiliation: Universidad de Sonora
+    email: eduardo.frias@unison.mx
+    orcid: "https://orcid.org/0000-0002-7687-1270"
+preferred-citation:
+  type: article
+  title: "Clique polynomials of the 256 graph products"
+  authors:
+    - family-names: Campanelli
+      given-names: Nicolás
+    - family-names: Frías-Armenta
+      given-names: Martín Eduardo
+      orcid: "https://orcid.org/0000-0002-7687-1270"
+    - family-names: Martínez-Morales
+      given-names: José Luis
+  status: submitted
