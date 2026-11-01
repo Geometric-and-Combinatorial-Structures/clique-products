@@ -43,6 +43,20 @@ def main():
                            if not real_rooted(product_clique_poly(s, G, H))), None)
                 check(w is not None and wc is not None,
                       'product %2d: witness on <= 4 vertices, also with connected factors' % num)
+        # the specific rows of Table 3
+        coK2 = masks(nx.empty_graph(2)); coK3 = masks(nx.empty_graph(3)); coK4 = masks(nx.empty_graph(4))
+        K2 = masks(nx.complete_graph(2)); K3 = masks(nx.complete_graph(3)); K4 = masks(nx.complete_graph(4))
+        K2K1 = masks(nx.Graph([(0, 1)])); K2K1 = K2K1 + [0]
+        TABLE3 = [((3, 5, 7, 8, 9), coK2, K3), ((4, 6), K3, coK2), ((11, 16, 21, 25), coK2, coK3),
+                  ((12, 22), coK3, coK2), ((10,), K2, K2K1), ((26,), coK2, K2K1),
+                  ((17,), coK2, K4), ((18,), coK2, coK4)]
+        listed = sorted(n for nums, _, _ in TABLE3 for n in nums)
+        check(listed == sorted(set(range(1, 30)) - PRESERVE), 'Table 3 lists exactly the 17 products')
+        for nums, G, H in TABLE3:
+            for n in nums:
+                check(real_rooted(clique_poly(G)) and real_rooted(clique_poly(H)) and
+                      not real_rooted(product_clique_poly(TABLE1[n - 1], G, H)),
+                      'Table 3 row for product %2d verified' % n)
         paw = masks(nx.Graph([(0, 3), (1, 2), (1, 3), (2, 3)]))
         c = product_clique_poly(TABLE1[7], masks(nx.complete_graph(2)), paw)
         check(c == (1, 8, 20, 24, 16, 6, 1) and not real_rooted(c),

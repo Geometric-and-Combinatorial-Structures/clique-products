@@ -1,5 +1,7 @@
 # Clique polynomials of the 256 graph products — verification code
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23848139.svg)](https://doi.org/10.5281/zenodo.23848139)
+
 Companion code for the article
 
 > N. Campanelli, M. E. Frías-Armenta, J. L. Martínez-Morales,
@@ -40,9 +42,9 @@ failure. The whole run takes a few minutes on a laptop.
 | `scripts/s01_classify.py` | Theorem 1.1: exactly 29 of the 256 products have no counterexample (graphs with ≤ 5 vertices); they are the products of Table 1. |
 | `scripts/s02_formulas.py` | Table 1, Theorems 4.1 and 5.1: the 29 closed formulas agree with brute-force clique counting for all pairs with n(G), n(H) ≤ 5 and n(G)n(H) ≤ 15. |
 | `scripts/s03_witnesses.py` | Lemma 6.1, Proposition 6.2, Theorem 1.2: the universal witnesses P₃ ∪ K₁ and 2K₂ separate all 227 remaining products; writes the rows of Table A1 to `output/tableA1_rows.tex`. |
-| `scripts/s04_symmetry.py` | Proposition 7.1, Theorem 1.3, Proposition 7.3: the symmetry group of order 16, the eight flavours (29 products each, 96 in total), the 27 orbits (13 of them meeting Table 1), the commutative products. |
-| `scripts/s05_clique_independence.py` | Theorem 7.5: exactly 64 products are determined by the clique and independence polynomials of the factors; witnesses C₄ ∪ K₁ / chair and their complements. |
-| `scripts/s06_real_roots.py` | Proposition 9.1, Table 3 and the remark in Problem 10.4: which of the 29 operations preserve real-rootedness; connected witnesses (e.g. K₂ ⊠ paw). |
+| `scripts/s04_symmetry.py` | Proposition 7.1, Theorem 1.3, Proposition 7.3: the symmetry group of order 16, the eight flavours (29 products each, 96 in total), the 27 orbits (13 of them meeting Table 1), the commutative products; Theorem 5.1: the closure of the nine basic products has 29 elements (25 from the eight bilinear ones); the associativity remark of Section 8. |
+| `scripts/s05_clique_independence.py` | Theorem 7.5: exactly 64 products are determined by the clique and independence polynomials of the factors; witnesses C₄ ∪ K₁ / chair and their complements; the remark that six further products are not separated when the second factor has ≤ 3 vertices. |
+| `scripts/s06_real_roots.py` | Proposition 9.1, Table 3 and the remark in Problem 10.4: which of the 29 operations preserve real-rootedness; every row of Table 3; connected witnesses (e.g. K₂ ⊠ paw). |
 | `scripts/s07_induced_counts.py` | Proposition 10.2 (equivalence product), the counterexample 2P₃ vs P₄ ∪ K₂ for complete multipartite counts; with `--level4`, the probe for Problem 10.3 (slow; compile the C helper first). |
 
 ## Conventions

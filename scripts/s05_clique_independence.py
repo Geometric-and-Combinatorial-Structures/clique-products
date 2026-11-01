@@ -48,6 +48,13 @@ def main():
         check(first + second == 192, '192 products separated: %d by (C4 u K1, chair), %d by the complements'
               % (first, second))
 
+        # Remark after Theorem 7.5: with |V(H)| <= 3 six products are not separated
+        Hs3 = [masks(H) for H in small_graphs(1, 3)]
+        notsep3 = [s for s in all_products() if s not in U and
+                   not any(separates(s, a, b, H) for a, b in pairs for H in Hs3)]
+        check(len(notsep3) == 6 and 'ECC/CC/CCE' in notsep3,
+              'with |V(H)| <= 3, six further products (among them the equivalence product) are not separated')
+
         # consistency of the positive side on pairs with equal (C, I), up to 6 vertices
         graphs = small_graphs(1, 6)
         cls = defaultdict(list)

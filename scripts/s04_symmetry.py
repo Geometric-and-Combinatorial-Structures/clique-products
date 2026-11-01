@@ -77,6 +77,53 @@ def main():
         comm = [NUMBER[s] for s in TABLE1 if to_str(tau(parse(s))) == s]
         check(comm == [1, 2, 5, 8, 15, 18, 29], 'commutative products in Table 1: %s' % comm)
 
+    with Timer('Theorem 5.1: closure of the nine basic products under transposition and blinding'):
+        def beta1(p):   # copy the E-row into the C-row
+            q = dict(p); q['CE'], q['CD'], q['CC'] = p['EE'], p['ED'], p['EC']; return q
+
+        def beta2(p):   # copy the E-column into the C-column
+            q = dict(p); q['EC'], q['DC'], q['CC'] = p['EE'], p['DE'], p['CE']; return q
+
+        trivial_row = lambda p: not (p['CE'] or p['CD'] or p['CC'])
+        trivial_col = lambda p: not (p['EC'] or p['DC'] or p['CC'])
+        basic = [s for s in all_products() if trivial_row(parse(s)) and trivial_col(parse(s))]
+        check(len(basic) == 8, '8 products with trivial C-row and C-column')
+        basic.append('EEE/EC/CCC')
+        closure, stack = set(basic), list(basic)
+        while stack:
+            s = stack.pop()
+            for f in (tau, beta1, beta2):
+                t = to_str(f(parse(s)))
+                if t not in closure:
+                    closure.add(t); stack.append(t)
+        check(closure == set(TABLE1), 'the closure has 29 elements and is Table 1')
+        fam = set()
+        for s in basic[:8]:
+            p = parse(s)
+            fam |= {s, to_str(beta1(p)), to_str(beta2(p)), to_str(beta1(beta2(p)))}
+        check(len(fam) == 25 and all(to_str(tau(parse(s))) in fam for s in fam),
+              'the four blinded families of the 8 products have 25 elements, closed under transposition')
+        check(to_str(beta2(parse('EEE/EC/CCC'))) in fam and to_str(beta2(parse('EEE/EC/CCC'))) == TABLE1[24],
+              'beta_2 of the lexicographic product is product 25, already in the union')
+
+    with Timer('Remark in Section 8: associativity on graphs with <= 3 vertices'):
+        graphs = [masks(G) for G in small_graphs(1, 3)]
+        assoc = []
+        for s in TABLE1:
+            p = parse(s)
+            ok = True
+            for G, H, K in itertools.product(graphs, repeat=3):
+                left = product(p, product(p, G, H), K)
+                right = product(p, G, product(p, H, K))
+                # the natural bijection ((g,h),k) -> (g,(h,k)) preserves the index i*nH*nK + j*nK + k
+                if left != right and not nx.is_isomorphic(to_networkx(left), to_networkx(right)):
+                    ok = False
+                    break
+            if ok:
+                assoc.append(NUMBER[s])
+        check(assoc == [1, 2, 3, 4, 5, 8, 9, 10, 19, 20, 25, 26, 27, 28, 29],
+              'associative on such graphs: %s' % assoc)
+
 
 if __name__ == '__main__':
     main()
