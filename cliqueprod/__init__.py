@@ -1,7 +1,7 @@
-"""Clique polynomials of the 256 graph products -- verification code.
+"""clique-products -- verification code.
 
 Companion code for: N. Campanelli, M. E. Frias-Armenta, J. L. Martinez-Morales,
-"Clique polynomials of the 256 graph products".
+"Graph products that induce homomorphisms onto algebras of clique polynomials".
 """
 from .products import (KEYS, parse, to_str, all_products, tau, rho, gamma, kappa,
                        orbit, TABLE1, NUMBER)

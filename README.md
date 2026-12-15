@@ -1,11 +1,11 @@
-# Clique polynomials of the 256 graph products — verification code
+# clique-products — verification code
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23848139.svg)](https://doi.org/10.5281/zenodo.23848139)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23848138.svg)](https://doi.org/10.5281/zenodo.23848138)
 
 Companion code for the article
 
 > N. Campanelli, M. E. Frías-Armenta, J. L. Martínez-Morales,
-> *Clique polynomials of the 256 graph products* (submitted).
+> *Graph products that induce homomorphisms onto algebras of clique polynomials* (submitted).
 >
 > José Luis Martínez-Morales passed away in October 2021; this work is dedicated to his memory.
 

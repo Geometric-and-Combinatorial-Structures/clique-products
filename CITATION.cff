@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the accompanying article."
-title: "Clique polynomials of the 256 graph products: verification code"
+title: "clique-products: verification code for \"Graph products that induce homomorphisms onto algebras of clique polynomials\""
 version: 1.0.1
 license: MIT
-doi: 10.5281/zenodo.23848139
+repository-code: "https://github.com/Geometric-and-Combinatorial-Structures/clique-products"
+doi: 10.5281/zenodo.23848138
 authors:
   - family-names: Campanelli
     given-names: Nicolás
@@ -15,7 +16,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-7687-1270"
 preferred-citation:
   type: article
-  title: "Clique polynomials of the 256 graph products"
+  title: "Graph products that induce homomorphisms onto algebras of clique polynomials"
   authors:
     - family-names: Campanelli
       given-names: Nicolás
