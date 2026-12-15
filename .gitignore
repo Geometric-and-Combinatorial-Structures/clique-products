@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+output/
+cliqueprod/libcclique.so
+cliqueprod/libcclique.dylib
+cliqueprod/cclique.dll
+.venv/
